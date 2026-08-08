@@ -1,0 +1,24 @@
+# Exemple de fichier de variables pour un autre environnement.
+#
+# On ne modifie JAMAIS environnement.resource pour changer de cible : on
+# surcharge. Deux facons de faire :
+#
+#     robot --variablefile resources/config/recette.yaml tests/
+#     robot -v URL_BASE:https://recette.example.fr tests/
+#
+# Le fichier de variables est preferable des qu'il y a plus de deux valeurs
+# a changer : il est versionne, relisible, et on ne se trompe pas de flag.
+#
+# ATTENTION : ce fichier est un EXEMPLE. Les adresses ci-dessous sont fictives
+# et ne pointent vers rien. Ne mettez jamais de mot de passe reel dans un
+# fichier versionne : passez par une variable d'environnement ou le coffre
+# de secrets de votre CI.
+
+URL_BASE: https://recette.example.fr
+URL_API: https://api-recette.example.fr/v1
+
+NAVIGATEUR: chrome
+HEADLESS: true
+DELAI_SELENIUM: 20 seconds
+
+EMAIL_DEMO: compte.de.test@example.fr

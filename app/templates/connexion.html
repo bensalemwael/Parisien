@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titre %}Connexion{% endblock %}
+
+{% block contenu %}
+<h1 id="titre-page" data-test="titre">Connexion a votre espace abonne</h1>
+
+{% if erreur %}
+<div class="alerte alerte-erreur" id="erreur-connexion" data-test="erreur-connexion" role="alert">
+  {{ erreur }}
+</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('connexion') }}" id="formulaire-connexion"
+      data-test="formulaire-connexion" novalidate>
+  <label for="email">Adresse e-mail</label>
+  <input type="text" id="email" name="email" data-test="champ-email" value="{{ email }}"
+         autocomplete="off">
+
+  <label for="mot_de_passe">Mot de passe</label>
+  <input type="password" id="mot_de_passe" name="mot_de_passe" data-test="champ-mot-de-passe">
+
+  <button type="submit" id="bouton-connexion" data-test="bouton-connexion"
+          class="bouton bouton-principal">Se connecter</button>
+</form>
+
+<p class="aide">
+  Compte de demonstration : <code>abonne@leparisien.fr</code> / <code>Motdepasse1!</code>
+</p>
+{% endblock %}

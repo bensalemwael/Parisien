@@ -1,0 +1,4 @@
+*** Test Cases ***;${offre};${prix_attendu};${avec_engagement};[Tags]
+Tarif du Numerique;numerique;1.00;False;tarif
+Tarif de l'Integral;integral;2.00;True;tarif
+Tarif du Weekend;weekend;1.50;False;tarif

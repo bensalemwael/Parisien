@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Confirmation{% endblock %}
+
+{% block contenu %}
+<div class="alerte alerte-succes" id="message-succes" data-test="message-succes" role="status">
+  Votre abonnement est actif. Bienvenue !
+</div>
+
+<h1 id="titre-page" data-test="titre">Merci pour votre abonnement</h1>
+
+<dl class="recapitulatif">
+  <dt>Numero d'abonnement</dt>
+  <dd id="numero-abonnement" data-test="numero-abonnement">{{ abo.numero }}</dd>
+
+  <dt>Formule</dt>
+  <dd id="offre-souscrite" data-test="offre-souscrite">{{ offre.libelle }}</dd>
+
+  <dt>Adresse e-mail</dt>
+  <dd id="email-abonne" data-test="email-abonne">{{ abo.email }}</dd>
+
+  <dt>Montant preleve</dt>
+  <dd id="montant-preleve" data-test="montant-preleve">{{ "%.2f"|format(abo.prix_paye) }} &euro;</dd>
+</dl>
+
+<a class="bouton" href="{{ url_for('mon_compte') }}" id="bouton-mon-compte"
+   data-test="bouton-mon-compte">Acceder a mon compte</a>
+{% endblock %}

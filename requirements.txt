@@ -1,0 +1,20 @@
+# --- Le coeur ---------------------------------------------------------------
+robotframework==7.2.2
+
+# --- Tests d'interface web --------------------------------------------------
+# SeleniumLibrary embarque Selenium 4, qui telecharge tout seul le driver
+# du navigateur (Selenium Manager). Rien d'autre a installer.
+robotframework-seleniumlibrary==6.7.1
+
+# --- Tests d'API ------------------------------------------------------------
+robotframework-requests==0.9.7
+jsonschema==4.23.0
+
+# --- Confort ----------------------------------------------------------------
+robotframework-tidy==4.16.0        # formateur officiel : robotidy
+robotframework-datadriver==1.11.2  # tests pilotes par CSV/Excel
+PyYAML==6.0.2                      # jeux de donnees en .yaml
+
+# --- Le simulateur local ----------------------------------------------------
+Flask==3.0.3
+requests==2.32.3

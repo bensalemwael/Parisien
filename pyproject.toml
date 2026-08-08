@@ -1,0 +1,41 @@
+# Configuration de robotidy, le formateur officiel de Robot Framework.
+#
+#     .venv\Scripts\robotidy tests resources exercices
+#
+# Il aligne les sections, uniformise les separateurs et met fin aux debats
+# d'indentation en revue de code. Les reglages ci-dessous sont lus
+# automatiquement : il n'y a aucune option a retenir.
+#
+# -----------------------------------------------------------------------------
+# POURQUOI AUTANT DE TRANSFORMATEURS DESACTIVES
+# -----------------------------------------------------------------------------
+# Un formateur a des opinions. Sur un depot normal, on les accepte toutes : peu
+# importe l'esthetique, ce qui compte c'est que tout le monde ecrive pareil.
+#
+# Ici, les blocs *** Comments *** et les [Documentation] ne sont pas de la
+# decoration : ce sont les explications du cours, mises en page a la main
+# (colonnes alignees, listes indentees, tableaux). robotidy les aplatit, ce
+# qui les rend nettement moins lisibles.
+#
+# D'ou ces exclusions. C'est une lecon en soi : un outil se configure pour
+# servir le projet, pas l'inverse. Sur votre projet reel, vous voudrez
+# probablement laisser tout actif.
+
+[tool.robotidy]
+spacecount = 4
+line_length = 100
+
+configure = [
+    # Ecrase l'alignement manuel a l'interieur des commentaires et des
+    # documentations. C'est le principal responsable.
+    "NormalizeSeparators:enabled=False",
+
+    # Compacterait les blocs "IF ... END" sur une seule ligne. Valide, mais
+    # moins lisible quand on debute.
+    "InlineIf:enabled=False",
+
+    # Detruit l'alignement en colonnes des lignes de donnees sous [Template].
+    "AlignTemplatedTestCases:enabled=False",
+    "AlignTestCasesSection:enabled=False",
+    "AlignKeywordsSection:enabled=False",
+]

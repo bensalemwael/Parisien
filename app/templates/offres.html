@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titre %}Nos offres{% endblock %}
+
+{% block contenu %}
+<h1 id="titre-page" data-test="titre">Choisissez votre formule</h1>
+
+<!-- Le bloc de chargement disparait apres 800 ms : c'est volontaire.
+     Il vous force a utiliser "Wait Until Element Is Visible" plutot
+     qu'un Sleep aveugle. Reglable : /offres?delai=3000 -->
+<div id="chargement" data-test="chargement" class="chargement">Chargement des tarifs...</div>
+
+<section id="liste-offres" data-test="liste-offres" class="offres masque">
+  {% for offre in offres %}
+  <article class="offre" id="offre-{{ offre.id }}" data-test="offre" data-offre="{{ offre.id }}">
+    <h2 class="offre-nom" data-test="offre-nom">{{ offre.libelle }}</h2>
+    <p class="offre-prix" id="prix-{{ offre.id }}" data-test="offre-prix">
+      {{ "%.2f"|format(offre.prix) }} &euro; / mois
+    </p>
+    <p class="offre-mention">
+      pendant {{ offre.duree_promo_mois }} mois, puis
+      {{ "%.2f"|format(offre.prix_apres) }} &euro; / mois
+    </p>
+    <ul class="offre-avantages">
+      {% for avantage in offre.avantages %}
+      <li>{{ avantage }}</li>
+      {% endfor %}
+    </ul>
+    <p class="offre-engagement" data-test="offre-engagement">
+      {{ "Avec engagement 12 mois" if offre.engagement else "Sans engagement" }}
+    </p>
+    <a class="bouton bouton-principal"
+       id="choisir-{{ offre.id }}"
+       data-test="choisir-offre"
+       href="{{ url_for('inscription', offre=offre.id) }}">Je m'abonne</a>
+  </article>
+  {% endfor %}
+</section>
+
+<script>
+  // Simule un appel reseau qui met un peu de temps.
+  setTimeout(function () {
+    document.getElementById('chargement').style.display = 'none';
+    document.getElementById('liste-offres').classList.remove('masque');
+  }, {{ delai }});
+</script>
+{% endblock %}

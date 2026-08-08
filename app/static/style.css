@@ -1,0 +1,124 @@
+:root {
+  --bleu: #0a3d91;
+  --rouge: #c8102e;
+  --gris: #f4f5f7;
+  --texte: #1a1a1a;
+  --bordure: #d4d7dd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--texte);
+  background: #fff;
+  line-height: 1.5;
+}
+
+.bandeau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background: var(--bleu);
+  color: #fff;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.bandeau nav { display: flex; gap: 1.25rem; }
+.bandeau nav a { color: #fff; text-decoration: none; }
+.bandeau nav a:hover { text-decoration: underline; }
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+h1 { font-size: 2rem; margin-top: 0; }
+.chapo { font-size: 1.15rem; color: #444; }
+
+.bouton {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--bleu);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--bleu);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton-principal { background: var(--bleu); color: #fff; }
+.bouton-danger { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+
+.arguments { display: flex; gap: 1.5rem; margin-top: 3rem; flex-wrap: wrap; }
+.argument { flex: 1 1 12rem; background: var(--gris); padding: 1rem 1.25rem; }
+.argument h2 { font-size: 1.1rem; margin: 0 0 0.25rem; }
+
+.chargement { padding: 2rem 0; color: #666; font-style: italic; }
+
+.offres { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.offre {
+  flex: 1 1 15rem;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  padding: 1.25rem;
+}
+.offre-nom { font-size: 1.2rem; margin: 0 0 0.5rem; }
+.offre-prix { font-size: 1.8rem; color: var(--bleu); margin: 0; font-weight: bold; }
+.offre-mention { color: #666; font-size: 0.9rem; margin-top: 0.25rem; }
+.offre-avantages { padding-left: 1.2rem; font-size: 0.95rem; }
+.offre-engagement { font-size: 0.85rem; color: #666; }
+
+/* Doit rester APRES .offres : a specificite egale, c'est la derniere regle
+   qui gagne. Placee plus haut, le "display: flex" de .offres l'annulerait
+   et l'element resterait visible. */
+.masque { display: none; }
+
+form { max-width: 30rem; display: flex; flex-direction: column; gap: 0.35rem; }
+label { margin-top: 0.9rem; font-weight: bold; font-size: 0.95rem; }
+label.case { font-weight: normal; display: flex; gap: 0.5rem; align-items: flex-start; }
+input[type="text"], input[type="password"] {
+  padding: 0.6rem;
+  border: 1px solid var(--bordure);
+  border-radius: 3px;
+  font: inherit;
+}
+form .bouton { margin-top: 1.5rem; align-self: flex-start; }
+
+.erreur { color: var(--rouge); font-size: 0.9rem; }
+.aide { color: #666; font-size: 0.85rem; }
+
+.alerte { padding: 0.9rem 1.1rem; border-radius: 3px; margin-bottom: 1.5rem; }
+.alerte-erreur { background: #fdecee; border: 1px solid var(--rouge); color: #8a0b1f; }
+.alerte-succes { background: #e8f5ec; border: 1px solid #1e7a3c; color: #14572a; }
+.alerte-info { background: var(--gris); border: 1px solid var(--bordure); }
+
+.recapitulatif { background: var(--gris); padding: 1.25rem; border-radius: 4px; }
+.recapitulatif h2 { margin-top: 0; font-size: 1.1rem; }
+dl.recapitulatif dt { font-weight: bold; margin-top: 0.75rem; font-size: 0.9rem; color: #555; }
+dl.recapitulatif dd { margin: 0; font-size: 1.1rem; }
+
+.statut { font-weight: bold; }
+.statut-actif { color: #1e7a3c; }
+.statut-resilie { color: var(--rouge); }
+
+.pied {
+  border-top: 1px solid var(--bordure);
+  padding: 1.5rem 2rem;
+  color: #666;
+  font-size: 0.85rem;
+  text-align: center;
+}

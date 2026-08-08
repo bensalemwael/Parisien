@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titre %}Mon compte{% endblock %}
+
+{% block contenu %}
+<h1 id="titre-page" data-test="titre">Mon abonnement</h1>
+
+<dl class="recapitulatif">
+  <dt>Numero d'abonnement</dt>
+  <dd id="numero-abonnement" data-test="numero-abonnement">{{ abo.numero }}</dd>
+
+  <dt>Formule</dt>
+  <dd id="offre-souscrite" data-test="offre-souscrite">{{ offre.libelle }}</dd>
+
+  <dt>Statut</dt>
+  <dd id="statut-abonnement" data-test="statut-abonnement"
+      class="statut statut-{{ abo.statut }}">{{ abo.statut }}</dd>
+</dl>
+
+{% if abo.statut == 'actif' %}
+<form method="post" action="{{ url_for('resiliation') }}" id="formulaire-resiliation">
+  <button type="submit" id="bouton-resilier" data-test="bouton-resilier"
+          class="bouton bouton-danger">Resilier mon abonnement</button>
+</form>
+{% else %}
+<p class="alerte alerte-info" id="message-resilie" data-test="message-resilie">
+  Votre abonnement est resilie. Vous conservez l'acces jusqu'a la fin de la periode payee.
+</p>
+{% endif %}
+{% endblock %}

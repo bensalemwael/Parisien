@@ -1,0 +1,23 @@
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Sorties Robot Framework
+resultats/
+output.xml
+log.html
+report.html
+selenium-screenshot-*.png
+geckodriver-*.log
+
+# Outils
+.robotidy_cache/
+.pytest_cache/
+
+# Editeurs
+.idea/
+.vscode/
+*.swp
+.DS_Store

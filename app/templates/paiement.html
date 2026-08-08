@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titre %}Paiement{% endblock %}
+
+{% block contenu %}
+<h1 id="titre-page" data-test="titre">Reglez votre abonnement</h1>
+
+<aside class="recapitulatif" id="recapitulatif" data-test="recapitulatif">
+  <h2>Recapitulatif</h2>
+  <p>Formule : <span id="recap-offre" data-test="recap-offre">{{ offre.libelle }}</span></p>
+  <p>Compte : <span id="recap-email" data-test="recap-email">{{ email }}</span></p>
+  <p>Montant du 1er mois :
+    <strong id="recap-montant" data-test="recap-montant">{{ "%.2f"|format(montant) }} &euro;</strong>
+  </p>
+</aside>
+
+{% if erreurs %}
+<div class="alerte alerte-erreur" id="resume-erreurs" data-test="resume-erreurs" role="alert">
+  Le paiement n'a pas abouti.
+</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('paiement') }}" id="formulaire-paiement"
+      data-test="formulaire-paiement" novalidate>
+
+  <label for="numero_carte">Numero de carte</label>
+  <input type="text" id="numero_carte" name="numero_carte" data-test="champ-carte"
+         value="{{ valeurs.get('numero_carte', '') }}" autocomplete="off">
+  {% if erreurs.get('numero_carte') %}
+  <span class="erreur" id="erreur-carte" data-test="erreur-carte">{{ erreurs['numero_carte'] }}</span>
+  {% endif %}
+
+  <label for="expiration">Date d'expiration (MM/AA)</label>
+  <input type="text" id="expiration" name="expiration" data-test="champ-expiration"
+         value="{{ valeurs.get('expiration', '') }}">
+  {% if erreurs.get('expiration') %}
+  <span class="erreur" id="erreur-expiration" data-test="erreur-expiration">{{ erreurs['expiration'] }}</span>
+  {% endif %}
+
+  <label for="cvv">Cryptogramme</label>
+  <input type="text" id="cvv" name="cvv" data-test="champ-cvv" value="{{ valeurs.get('cvv', '') }}">
+  {% if erreurs.get('cvv') %}
+  <span class="erreur" id="erreur-cvv" data-test="erreur-cvv">{{ erreurs['cvv'] }}</span>
+  {% endif %}
+
+  <button type="submit" id="bouton-payer" data-test="bouton-payer"
+          class="bouton bouton-principal">Payer {{ "%.2f"|format(montant) }} &euro;</button>
+</form>
+
+<p class="aide" id="cartes-de-test" data-test="cartes-de-test">
+  Cartes de test : <code>{{ carte_ok }}</code> accepte,
+  <code>{{ carte_refusee }}</code> refuse.
+</p>
+{% endblock %}

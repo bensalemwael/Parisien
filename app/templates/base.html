@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Le Parisien{% endblock %} | Abonnement (simulateur)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="bandeau">
+    <a class="logo" href="{{ url_for('accueil') }}" id="lien-accueil">LE PARISIEN</a>
+    <nav>
+      <a href="{{ url_for('offres') }}" id="lien-offres" data-test="nav-offres">Nos offres</a>
+      {% if session.get('email') %}
+        <a href="{{ url_for('mon_compte') }}" id="lien-mon-compte" data-test="nav-compte">Mon compte</a>
+        <a href="{{ url_for('deconnexion') }}" id="lien-deconnexion" data-test="nav-deconnexion">Se deconnecter</a>
+      {% else %}
+        <a href="{{ url_for('connexion') }}" id="lien-connexion" data-test="nav-connexion">Se connecter</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main id="contenu">
+    {% block contenu %}{% endblock %}
+  </main>
+
+  <footer class="pied">
+    Simulateur pedagogique &mdash; aucune donnee reelle, aucun paiement reel.
+  </footer>
+</body>
+</html>

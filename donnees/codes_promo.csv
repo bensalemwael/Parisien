@@ -1,0 +1,9 @@
+offre,code_promo,prix_attendu
+numerique,,1.00
+numerique,PARISIEN10,0.90
+numerique,ETUDIANT50,0.50
+integral,,2.00
+integral,PARISIEN10,1.80
+integral,ETUDIANT50,1.00
+weekend,PARISIEN10,1.35
+weekend,ETUDIANT50,0.75

@@ -1,0 +1,72 @@
+# Integration continue : la suite tourne a chaque poussee.
+#
+# Interet pedagogique : c'est le fichier qu'on vous demandera de comprendre
+# quand vos tests devront tourner ailleurs que sur votre poste. Les trois
+# points a retenir sont commentes ci-dessous.
+
+name: Tests Robot Framework
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:        # bouton "lancer manuellement" dans l'onglet Actions
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dependances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # POINT 1 : la CI n'a pas d'ecran. Le mode "headless" n'est donc pas une
+      # option de confort, c'est une obligation. C'est deja la valeur par
+      # defaut dans resources/config/environnement.resource.
+      #
+      # POINT 2 : Selenium Manager telecharge tout seul le pilote du
+      # navigateur, il n'y a rien a installer. Chrome est deja present sur
+      # les runners ubuntu-latest de GitHub.
+
+      - name: Demarrer le simulateur
+        run: |
+          python -m app.server &
+          for i in $(seq 1 40); do
+            curl -sf http://127.0.0.1:5055/api/v1/_sante && break
+            sleep 0.5
+          done
+
+      # POINT 3 : on separe les tests qui ont besoin d'un navigateur des
+      # autres. Si l'interface casse, on veut quand meme savoir si l'API va
+      # bien. Un rapport "tout est rouge" ne dit rien.
+
+      - name: Tests sans navigateur (chapitres 1 et 2)
+        run: robot --outputdir resultats/base tests/01_bases tests/02_variables
+
+      - name: Tests d'API (chapitre 4)
+        run: robot --outputdir resultats/api tests/04_api tests/05_donnees
+
+      - name: Tests d'interface (chapitres 3 et 6)
+        run: robot --outputdir resultats/interface tests/03_interface tests/06_parcours
+
+      - name: Corriges des exercices
+        run: robot --outputdir resultats/corriges exercices/solutions
+
+      # if: always() -> on veut les rapports SURTOUT quand c'est rouge.
+      - name: Publier les rapports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-robot
+          path: resultats/
+          retention-days: 14
